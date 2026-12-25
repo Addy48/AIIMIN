@@ -193,7 +193,7 @@ fun PlansScreen(vm: PlansViewModel = hiltViewModel()) {
     var picked by remember { mutableStateOf<Plan?>(null) }
     var compare by remember { mutableStateOf(false) }
     var checkout by remember { mutableStateOf<PlanPrices?>(null) }
-    val prices = (store as? StoreState.Ready)?.prices.orEmpty()
+    val prices = (store as? StoreState.Ready)?.prices.orEmpty().filter { it.plan.checkoutEnabled }
     Column(Modifier.fillMaxSize().background(c.base)) {
         TopBar("Plans", onBack = { nav.back() }) { Text("Restore", style = Aiimin.type.labelLarge.copy(color = c.link), modifier = Modifier.pressable({ vm.restore() }).padding(12.dp)) }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = Aiimin.space.gutter)) {
@@ -203,7 +203,9 @@ fun PlansScreen(vm: PlansViewModel = hiltViewModel()) {
             )
             Spacer(Modifier.height(16.dp))
             Segmented(listOf("Monthly", "Yearly"), period.ordinal, { period = Period.entries[it] })
-            when (val st = store) {
+            Text("India launch prices · No charge during beta. Yearly costs ten monthly payments. Existing offers and paid access are protected.", style = Aiimin.type.note)
+            Text("Founding 251 · New confirmed founders save 30% on their first annual purchase, once across all plans. Monthly plans and renewals are at the regular price. Earlier promises still apply.", style = Aiimin.type.note)
+            if (Plan.entries.any { it.checkoutEnabled }) when (val st = store) {
                 StoreState.Loading -> Text("Loading prices from Google Play…", style = Aiimin.type.caption, modifier = Modifier.padding(top = 12.dp))
                 StoreState.Offline -> StoreNote("Plans need internet to load prices.", "Try again") { vm.reload() }
                 is StoreState.Unavailable -> StoreNote(st.why, null) {}
@@ -212,7 +214,7 @@ fun PlansScreen(vm: PlansViewModel = hiltViewModel()) {
             }
             Plan.entries.forEach { plan ->
                 val pp = prices.firstOrNull { it.plan == plan }
-                PlanBlock(plan, pp, period, current = ent.plan == plan, selected = picked == plan) { if (plan != ent.plan) picked = plan }
+                PlanBlock(plan, pp, period, current = ent.plan == plan, selected = picked == plan) { if (plan.checkoutEnabled && plan != ent.plan) picked = plan }
             }
             Text("Compare plans", style = Aiimin.type.labelLarge.copy(color = c.link), modifier = Modifier.padding(vertical = 16.dp).pressable({ compare = true }))
             SectionHeader("Plainly")
@@ -221,6 +223,7 @@ fun PlansScreen(vm: PlansViewModel = hiltViewModel()) {
                 style = Aiimin.type.body.copy(color = c.textMuted),
             )
             SectionHeader("Questions")
+            Faq("How will the Plus trial work?", "At launch, you can try Plus for 14 days without a card. You return to Free unless you subscribe.")
             Faq("Can I cancel anytime?", "Yes, in Google Play › Subscriptions. You keep the plan until the end of the period you paid for.")
             Faq("What happens to my data if I stop paying?", "Nothing is deleted. Features beyond Free pause; your history, documents and notes stay.")
             Faq("Is my data used to train AI?", "No.")
@@ -258,15 +261,20 @@ private fun PlanBlock(plan: Plan, pp: PlanPrices?, period: Period, current: Bool
     val shape = RoundedCornerShape(14.dp)
     Column(
         Modifier.fillMaxWidth().padding(top = 12.dp).clip(shape).background(c.surface)
-            .border(if (selected) 2.dp else 1.dp, if (selected) c.text else c.border, shape).pressable(onClick).padding(16.dp),
+            .border(if (selected) 2.dp else 1.dp, if (selected) c.text else c.border, shape).then(if (plan.checkoutEnabled && !current) Modifier.pressable(onClick) else Modifier).padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(plan.label, style = Aiimin.type.cardTitle, modifier = Modifier.weight(1f))
             if (current) Tag("Your plan")
+            else if (plan == Plan.PLUS) Tag("Recommended")
+            else if (plan != Plan.FREE) Tag("Preview")
         }
         Text(plan.promise, style = Aiimin.type.caption.copy(color = c.accentText, fontWeight = FontWeight.SemiBold))
         val price = aiimin.core.data.plan.planPriceLabel(plan, pp?.monthly?.formatted, pp?.yearly?.formatted, pp?.yearlySavingPct, yearly = period == Period.YEARLY)
         Text(price, style = Aiimin.type.headline, modifier = Modifier.padding(top = 8.dp))
+        if (period == Period.YEARLY && plan != Plan.FREE && !plan.checkoutEnabled) {
+            Text("New eligible founders · ₹${plan.firstFounderYearInr} for year one, then ₹${plan.plannedYearlyInr}/year", style = Aiimin.type.note)
+        }
         Text(plan.hero, style = Aiimin.type.body, modifier = Modifier.padding(top = 8.dp))
         // D-032: a real list with a hanging indent.
         aiimin.designsystem.component.BulletList(plan.adds, Modifier.padding(top = 8.dp), style = Aiimin.type.note)

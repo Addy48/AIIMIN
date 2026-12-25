@@ -21,8 +21,8 @@ android {
         // `aiimin.*` because `in` is a Kotlin keyword and backticking every file
         // is not craft.
         applicationId = "in.aiimin.app"
-        versionCode = 7
-        versionName = "4.0.0-beta03"
+        versionCode = 9
+        versionName = "4.0.0-beta05"
 
         ndk {
             abiFilters += listOf("arm64-v8a", "x86_64")

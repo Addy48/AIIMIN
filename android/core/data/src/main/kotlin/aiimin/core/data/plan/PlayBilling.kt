@@ -62,17 +62,18 @@ enum class Plan(
         ),
     ),
     PRO(
-        "Pro", "aiimin_pro", "Does the thinking for you", "AIIMIN explains your patterns and writes your reviews.",
-        listOf("Everything in Plus", "Smart categorisation rules", "Priority support"),
+        "Pro", "aiimin_pro", "Understand your patterns", "Preview of personal insights and assisted reviews.",
+        listOf("Everything in Plus", "Smart categorisation rules"),
         coming = listOf(
             "Patterns: what goes with what", "Monthly review as a PDF", "Weekly review drafts",
-            "3 trusted people for emergency access",
+            "3 trusted people for emergency access", "Priority support",
         ),
     ),
     FAMILY(
-        "Family", "aiimin_family", "Everyone you look after", "Pro for up to 6 people, each with their own private space.",
-        listOf("Everything in Pro", "Emergency kits for everyone in the family"),
+        "Family", "aiimin_family", "Everyone you look after", "Preview for households of up to six, including the owner.",
+        listOf("Everything in Pro"),
         coming = listOf(
+            "Household emergency kits",
             "Each member on their own phone, with a private journal and score",
             "A household vault shared phone to phone", "Caregiver roles", "A shared household budget and family tasks",
         ),
@@ -80,8 +81,14 @@ enum class Plan(
     ;
 
     /** Plan §13.2 prices in whole rupees, shown whenever Google Play has no product (beta). */
-    val plannedMonthlyInr: Int get() = when (this) { FREE -> 0; PLUS -> 59; PRO -> 119; FAMILY -> 199 }
-    val plannedYearlyInr: Int get() = when (this) { FREE -> 0; PLUS -> 399; PRO -> 799; FAMILY -> 1299 }
+    val plannedMonthlyInr: Int get() = when (this) { FREE -> 0; PLUS -> 79; PRO -> 149; FAMILY -> 249 }
+    val plannedYearlyInr: Int get() = when (this) { FREE -> 0; PLUS -> 790; PRO -> 1490; FAMILY -> 2490 }
+
+    val firstFounderYearInr: Int get() = plannedMonthlyInr * 7
+
+    // Beta05 displays the India catalogue. No new checkout until verified store offers
+    // and legacy entitlements are reconciled. Restore and cancellation remain available.
+    val checkoutEnabled: Boolean get() = false
 
     /** True when every hero feature is built. Drives the "some features coming" note; never hides a plan. */
     val complete: Boolean get() = this == FREE || Feature.entries.filter { this in it.heroFor }.let { h -> h.isNotEmpty() && h.all { it.shipped } }
@@ -182,6 +189,7 @@ class PlayBillingRepository @Inject constructor(@ApplicationContext private val 
     }
 
     fun buy(activity: Activity, p: PlanPrices, period: Period): Boolean {
+        if (!p.plan.checkoutEnabled) return false
         val price = (if (period == Period.YEARLY) p.yearly else p.monthly) ?: return false
         val params = BillingFlowParams.newBuilder().setProductDetailsParamsList(
             listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(p.details).setOfferToken(price.offerToken).build()),
