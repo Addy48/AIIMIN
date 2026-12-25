@@ -7,8 +7,8 @@
  */
 
 export const FOUNDING_SEATS = 251;
-const FOUNDING_OFF = 0.5;
-const PRO_MONTHLY = 99;
+import { launchPlans } from './launchPlans.js';
+const plus = launchPlans.find(plan => plan.id === 'plus');
 const SITE = 'https://aiimin.in';
 
 const C = {
@@ -36,9 +36,10 @@ export function escapeHtml(str) {
 }
 
 const inr = (n) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+const offer = `Founder eligibility is pending verification. New confirmed founders save 30% on their first annual purchase only. India Plus costs ${inr(plus.founder_first_year_inr)} for year one, then ${inr(plus.yearly_inr)}/year. Monthly rates stay standard. Earlier confirmed offers and earned rewards remain valid.`;
 const firstName = (name) => (name ? String(name).trim().split(/\s+/)[0] : '');
 
-/** A real position (1-based row in signup order) is founding while it is inside the first FOUNDING_SEATS. */
+/** Candidate window only. Existing grants must be reconciled before confirmation. */
 export function isFounding(position) {
   const n = Number(position);
   return Number.isInteger(n) && n >= 1 && n <= FOUNDING_SEATS;
@@ -135,25 +136,25 @@ export function renderWaitlistWelcome(v = {}) {
   const ref = referralLink(v.referral_code);
   const hi = name ? `Welcome to AIIMIN, ${escapeHtml(name)}.` : 'Welcome to AIIMIN.';
 
-  const subject = founding ? `Welcome to AIIMIN, founding member #${pos}` : 'Welcome to AIIMIN';
+  const subject = founding ? `Welcome to AIIMIN, waitlist #${pos}` : 'Welcome to AIIMIN';
   const preheader = founding
-    ? `You’re #${pos} of ${FOUNDING_SEATS} and keep 50% off for life. Here is what AIIMIN is and why I built it.`
+    ? `Waitlist #${pos}. Founding eligibility is pending verification.`
     : 'Here is what AIIMIN is, why I built it, and what happens next.';
 
   const badge = founding
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0;"><tr><td bgcolor="${C.accentSoft}" style="background:${C.accentSoft};border-radius:16px;padding:20px 22px;">
-        <div style="font-family:${BODY};font-size:13px;font-weight:600;color:${C.accentText};margin:0 0 6px;">Founding member</div>
+        <div style="font-family:${BODY};font-size:13px;font-weight:600;color:${C.accentText};margin:0 0 6px;">Waitlist position</div>
         <div style="font-family:${DISPLAY};font-size:38px;font-weight:650;line-height:1;letter-spacing:-0.03em;color:${C.ink};">#${pos} <span style="font-size:17px;font-weight:500;color:${C.muted};letter-spacing:0;">of ${FOUNDING_SEATS}</span></div>
-        <div style="font-family:${BODY};font-size:15px;line-height:1.55;color:${C.ink};margin:10px 0 0;">You keep 50% off any paid plan for as long as you stay on it. Pro is ${inr(PRO_MONTHLY)} a month; yours is <b>${inr(PRO_MONTHLY * (1 - FOUNDING_OFF))}</b>.</div>
+        <div style="font-family:${BODY};font-size:15px;line-height:1.55;color:${C.ink};margin:10px 0 0;">${offer}</div>
       </td></tr></table>`
     : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:26px 0 0;"><tr><td style="border:1px solid ${C.border};border-radius:16px;padding:18px 22px;font-family:${BODY};font-size:15px;line-height:1.55;color:${C.muted};">
-        <b style="color:${C.ink};font-family:${DISPLAY};font-size:20px;">${pos ? `#${pos.toLocaleString('en-IN')} on the list.` : 'You are on the list.'}</b><br>All ${FOUNDING_SEATS} founding spots are taken, and you still get the Android beta before the public.
+        <b style="color:${C.ink};font-family:${DISPLAY};font-size:20px;">${pos ? `#${pos.toLocaleString('en-IN')} on the list.` : 'You are on the list.'}</b><br>Previous confirmed offers remain valid.
       </td></tr></table>`;
 
   const referral = ref
     ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:34px 0 0;"><tr><td style="border-top:1px solid ${C.border};padding:24px 0 0;">
-        <div style="font-family:${DISPLAY};font-size:19px;font-weight:600;color:${C.ink};margin:0 0 8px;">Want to move up the queue?</div>
-        <div style="font-family:${BODY};font-size:16px;line-height:1.65;color:${C.muted};margin:0 0 10px;">Each friend who joins with your link gets a month of Plus on us. Bring 3 and you get 3 months of Plus; bring 10 for a year of Pro.</div>
+        <div style="font-family:${DISPLAY};font-size:19px;font-weight:600;color:${C.ink};margin:0 0 8px;">Know someone who might like AIIMIN?</div>
+        <div style="font-family:${BODY};font-size:16px;line-height:1.65;color:${C.muted};margin:0 0 10px;">Share this link to invite them to the waitlist.</div>
         <div style="font-family:${BODY};font-size:15px;font-weight:600;"><a href="${escapeHtml(ref)}" style="color:${C.accentText};text-decoration:underline;">${escapeHtml(ref.replace('https://', ''))}</a></div>
       </td></tr></table>`
     : '';
@@ -183,14 +184,14 @@ export function renderWaitlistWelcome(v = {}) {
     hi,
     'I’m Aaditya. I built AIIMIN, and you’re one of the first people on its list.',
     founding
-      ? `You’re founding member #${pos} of ${FOUNDING_SEATS}: you keep 50% off any paid plan for life.`
+      ? `Waitlist #${pos}. ${offer}`
       : pos ? `You’re #${pos} on the list. You still get the Android beta before the public.` : 'You are on the list.',
     'AIIMIN puts your day, your money and your family’s papers in one calm Android app, and keeps them on your phone.',
     'Today: the one task that matters now, a focus timer and small daily minimums. Say a task out loud or type it like a text.',
     'Money: with your yes, bank payment texts become expenses you review. Read on your phone, never uploaded; OTPs, offers and chats are skipped.',
     'Vault: IDs, policies and an emergency card for your family, with expiry reminders. Files stay on your phone.',
     'It’s a beta. If something breaks, reply to this email and it reaches me. Your invite link comes to this address when it’s your turn.',
-    ref ? `Your link (each friend gets a month of Plus): ${ref}` : '',
+    ref ? `Your link: ${ref}` : '',
     '— Aaditya, Founder, AIIMIN',
   ].filter(Boolean).join('\n\n');
 
@@ -219,7 +220,7 @@ export function renderWaitlistInvite(v = {}) {
           ['Tell us what to fix', 'Shake your phone on any screen to send a note with a screenshot of it, or just reply to this email.'],
         ])}
       </table>
-      ${founding ? `<p style="margin:4px 0 24px;padding:14px 16px;border-radius:12px;background:${C.accentSoft};font-family:${BODY};font-size:14.5px;line-height:1.55;color:${C.ink};">You are a founding member: your 50% off any paid plan is already saved to this email.</p>` : ''}
+      ${founding ? `<p style="margin:4px 0 24px;padding:14px 16px;border-radius:12px;background:${C.accentSoft};font-family:${BODY};font-size:14.5px;line-height:1.55;color:${C.ink};">${offer}</p>` : ''}
       ${button(href, 'Get the Android app')}`,
   });
   const text = `Your turn${name ? `, ${name}` : ''}. The AIIMIN beta is ready. Open this on your Android phone: ${href}`;

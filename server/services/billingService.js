@@ -1,6 +1,7 @@
+import { launchPlans } from '../lib/launchPlans.js';
 /**
  * Subscription tiers + Stripe checkout (P11).
- * Click-upgrade is the default until Stripe prices are configured.
+ * Historical identifiers and prices for existing grants. New purchases are closed during beta.
  */
 import { pool } from '../lib/db.js';
 import { patchUserProfile, getUserProfile } from './userProfileService.js';
@@ -106,7 +107,7 @@ export function tierRank(tierId) {
 }
 
 export function listPlans() {
-  return Object.values(TIERS);
+  return launchPlans;
 }
 
 export async function getUserTier(userId) {

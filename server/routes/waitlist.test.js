@@ -61,7 +61,8 @@ test('a new signup gets its real position, founding status and one confirmation 
   const data = await res.json();
   assert.equal(res.status, 200);
   assert.equal(data.position, 1);
-  assert.equal(data.founding, true);
+  assert.equal(data.founding, false);
+  assert.equal(data.founding_status, 'pending');
   assert.equal(data.founding_seats, 251);
   assert.match(data.referral_code, /^[A-Z2-9]{6}$/);
   const mail = sent.find((m) => m.templateId === 'waitlist_confirmation');
@@ -93,7 +94,7 @@ test('bad emails and bots are turned away without a row or an email', async () =
   assert.equal(sent.length, m);
 });
 
-test('position 251 is the last founding seat', () => {
+test('position 251 is the last candidate position', () => {
   assert.equal(FOUNDING_SEATS, 251);
   assert.equal(isFounding(251), true);
   assert.equal(isFounding(252), false);
@@ -102,16 +103,17 @@ test('position 251 is the last founding seat', () => {
 
 test('the welcome email reads right for founding and later signups', () => {
   const f = renderWaitlistWelcome({ name: 'Meera Rao', position: 42, referral_code: 'ABC234' });
-  assert.equal(f.subject, 'Welcome to AIIMIN, founding member #42');
+  assert.equal(f.subject, 'Welcome to AIIMIN, waitlist #42');
   assert.match(f.html, /Welcome to AIIMIN, Meera\./);
   assert.match(f.html, /I’m Aaditya/);
-  assert.match(f.html, /₹49\.50/);
+  assert.match(f.html, /30%.*₹553.*₹790/);
+  assert.doesNotMatch(f.html + f.text + renderWaitlistInvite({ position: 42 }).html, /50%|month of Plus|for life/);
   assert.match(f.html, /aiimin\.in\/\?ref=ABC234/);
   assert.doesNotMatch(f.html, /Personal OS|OS-ID|Life OS/);
 
   const late = renderWaitlistWelcome({ position: 1200 });
   assert.equal(late.subject, 'Welcome to AIIMIN');
-  assert.match(late.html, /All 251 founding spots are taken/);
+  assert.match(late.html, /Previous confirmed offers remain valid/);
   assert.doesNotMatch(late.html, /\?ref=/);
 
   const esc = renderWaitlistWelcome({ name: '<script>x</script>', position: 3 });

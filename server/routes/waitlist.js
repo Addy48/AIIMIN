@@ -144,7 +144,8 @@ async function notifyOwnerWaitlistSignup({
       signed_up_at: new Date().toISOString(),
       total_count: totalCount,
       position,
-      founding: isFounding(position),
+      founding: false, // Queue position cannot confirm or revoke a grant.
+      founding_status: isFounding(position) ? 'pending' : 'waitlist',
     });
   } catch (err) {
     console.warn('[Waitlist] owner notify failed:', err.message);
@@ -420,7 +421,8 @@ app.post('/', waitlistLimiter, async (c) => {
           referral_count: rows[0]?.referral_count ?? 0,
           reserved_username: resolvedUsername,
           position: existingPosition,
-          founding: isFounding(existingPosition),
+          founding: false, // Queue position cannot confirm or revoke a grant.
+          founding_status: isFounding(existingPosition) ? 'pending' : 'waitlist',
           founding_seats: FOUNDING_SEATS,
           confirmation_email_sent: confirmationEmailSent,
         });
@@ -478,7 +480,8 @@ app.post('/', waitlistLimiter, async (c) => {
       referral_code: referralCode,
       referral_count: referralCount,
       position,
-      founding: isFounding(position),
+      founding: false, // Queue position cannot confirm or revoke a grant.
+      founding_status: isFounding(position) ? 'pending' : 'waitlist',
       founding_seats: FOUNDING_SEATS,
       confirmation_email_sent: confirmationEmailSent,
     });
