@@ -76,10 +76,7 @@ const Terms = () => {
             <Section title="7. Subscriptions and payment">
                 <Para>
                     Plans, prices, renewals, refunds and cancellation are described in{' '}
-                    <a href="/refunds" style={link}>/refunds</a>, which forms part of these Terms. Prices are in Indian
-                    Rupees and are shown inclusive or exclusive of taxes as displayed at checkout. Founding rates apply for
-                    the stated period and are honoured for as long as the subscription remains continuously active, unless
-                    the description says otherwise. We may change prices for future billing periods with at least 30
+                    <a href="/refunds" style={link}>/refunds</a>, which forms part of these Terms. India launch prices include applicable taxes. The beta is free. We honour previous founding offers and referral credits as issued, including promised recurring discounts. New confirmed founding offers give 30% off the first annual purchase once per eligible account across all plans. Monthly prices and subsequent renewals are at standard rates. We may change prices for future billing periods with at least 30
                     days&apos; notice; you may cancel before the change takes effect.
                 </Para>
             </Section>

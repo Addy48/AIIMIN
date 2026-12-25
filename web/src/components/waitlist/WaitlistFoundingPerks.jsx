@@ -2,8 +2,8 @@ import React from 'react';
 import { Gift, SealCheck, Key } from '@phosphor-icons/react';
 
 export const FOUNDING_PERKS = [
-  { icon: Gift, text: '1 month of Plus free when paid plans start' },
-  { icon: SealCheck, text: 'Invite friends: up to 1 year of Pro free' },
+  { icon: Gift, text: 'A 14-day Plus trial at paid launch' },
+  { icon: SealCheck, text: 'Newly confirmed founders save 30% on their first annual purchase' },
   { icon: Key, text: 'Reserve your OS-ID at signup' },
 ];
 

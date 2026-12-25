@@ -10,6 +10,9 @@ import { isPublicSurfacePath, shouldShowWaitlistAccessFallback } from '../public
 
 const wrap = (ui) => render(<HelmetProvider><MemoryRouter>{ui}</MemoryRouter></HelmetProvider>);
 
+// Prices depend on where the visitor is; these tests read the India prices.
+beforeEach(() => { sessionStorage.setItem('aiimin.region', JSON.stringify({ region: 'in', country: 'IN', source: 'chosen' })); });
+
 beforeAll(() => {
   window.matchMedia = window.matchMedia || (() => ({ matches: false, addListener() {}, removeListener() {} }));
   window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
@@ -56,15 +59,20 @@ test('site prices are the app ladder', () => {
   });
 });
 
-test('plans lead with value: yearly toggle, founding half price for the first 251, and no "free" pitch', () => {
+test('founder introductions are annual only with explicit renewal', () => {
   const { container } = wrap(<WaitlistPage />);
   expect(FOUNDING.seats).toBe(251);
-  expect(screen.getAllByText('₹49.50').length).toBeGreaterThan(0); // Pro, founding, monthly
+  const section = container.querySelector('#plans');
+  expect(section.querySelectorAll('.s-rv, .s-stagger')).toHaveLength(0);
+  expect(section.querySelectorAll('tbody tr')).toHaveLength(4);
+  expect(section.querySelectorAll('article')).toHaveLength(3);
+  expect(section.textContent).not.toMatch(/50% off|half price/);
+  expect(section.textContent).toContain('₹553 year one, then ₹790/year');
   fireEvent.click(screen.getByRole('button', { name: /Yearly/ }));
-  expect(screen.getAllByText('₹899').length).toBeGreaterThan(0);
-  expect(screen.getAllByText('₹449.50').length).toBeGreaterThan(0); // Pro, founding, yearly
-  expect(container.textContent).toContain('first 251 testers');
-  expect(container.textContent).not.toMatch(/Free during the beta|free beta|Is it really free|No card, no catch/i);
+  expect(container.textContent).toContain('₹553 year one, then ₹790/year');
+  expect(container.textContent).toContain('₹1,043 year one, then ₹1,490/year');
+  expect(container.textContent).toContain('₹1,743 year one, then ₹2,490/year');
+  expect(container.querySelector('[data-rec="true"]')).toHaveTextContent('Plus');
 });
 
 test('after joining, a founding signup sees its seat number', async () => {
@@ -172,4 +180,11 @@ test('when the sign-up list is unreachable, the form offers email instead', asyn
   } finally {
     global.fetch = before;
   }
+});
+
+test('no fabricated foreign offer from a cached region', () => {
+  sessionStorage.setItem('aiimin.region', JSON.stringify({ region: 'z1', country: 'US' }));
+  const {container} = wrap(<WaitlistPage />);
+  expect(container.textContent).toContain('India launch prices');
+  expect(container.textContent).not.toContain('$6.99');
 });

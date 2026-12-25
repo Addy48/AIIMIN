@@ -18,7 +18,7 @@ import {
   Waves,
   Zap,
 } from 'lucide-react';
-import { PLANS, REFERRAL, priceLine } from '../../../marketing/plans';
+import { PLANS, priceLine } from '../../../marketing/plans';
 
 export const HERO_TRUST_LINE =
   'Reads your bank SMS on your phone and never uploads them. No ads, no loans, no selling data.';
@@ -89,17 +89,17 @@ export const LAUNCH_PHASES = [
     title: 'Join the waitlist',
     status: 'open',
     statusLabel: 'Open now',
-    window: 'Today → Oct 2026',
+    window: 'Open now',
     userAction: 'Join with your email. Optionally reserve your OS-ID and share your link.',
-    approval: 'Waitlist: instant. Beta testers: register by 31 October.',
-    unlocks: [`${REFERRAL.friendGets} when paid plans start`, 'Referral rewards for every friend who joins'],
+    approval: 'Waitlist: instant. Beta invitations arrive in waves.',
+    unlocks: ['Free beta access', 'A 14-day Plus trial at paid launch'],
   },
   {
     phase: 1,
     icon: Rocket,
     title: 'Android beta in waves',
     status: 'launch',
-    statusLabel: 'Nov 2026',
+    statusLabel: 'Beta',
     window: 'Launch window',
     userAction: 'Install the app, bring in your bank messages, add your family\'s papers.',
     approval: 'Testers first, then the waitlist in waves.',
@@ -113,9 +113,9 @@ export const LAUNCH_PHASES = [
     icon: Sparkles,
     title: 'Plans on sale',
     status: 'rollout',
-    statusLabel: "Dec '26 – Jan '27",
+    statusLabel: "After beta",
     window: 'After the beta',
-    userAction: 'Keep using Free, or move to Plus, Pro or Family. Referral rewards start here.',
+    userAction: 'Choose Free or Plus. Pro and Family are previews.',
     approval: 'Same prices in the app and on the web. Nothing you made on Free is ever locked.',
     unlocks: [
       { name: 'Merchant names and what you bought', hint: 'Name the place once; AIIMIN remembers' },
@@ -165,9 +165,9 @@ export const ACCESS_PACKAGES = [
     tag: 'Beta tester',
     tagVariant: 'premium',
     title: 'Beta testers',
-    deadline: () => 'Register by 31 October',
+    deadline: () => 'Invitation only',
     perks: [
-      { icon: ShieldCheck, text: '1 year of Pro free when paid plans start' },
+      { icon: ShieldCheck, text: 'Free access during beta' },
       { icon: Rocket, text: 'The Android beta before anyone else' },
       { icon: KeyRound, text: 'Your OS-ID reserved' },
       { icon: MessageSquareQuote, text: 'A direct line to the founder: your bug reports and requests come first' },
@@ -179,11 +179,11 @@ export const ACCESS_PACKAGES = [
     tag: 'Founding member',
     tagVariant: 'founding',
     title: 'Waitlist members',
-    deadline: () => 'Open now · launch planned for November 2026',
+    deadline: () => 'Open now',
     perks: [
-      { icon: Gift, text: `${REFERRAL.friendGets} when paid plans start` },
-      { icon: UserPlus, text: `Invite 3 friends: ${REFERRAL.tiers[1].reward}` },
-      { icon: BadgeCheck, text: `Invite 10 friends: ${REFERRAL.tiers[2].reward}` },
+      { icon: Gift, text: 'Free beta access in waves' },
+      { icon: UserPlus, text: 'Opt-in product previews for founders' },
+      { icon: BadgeCheck, text: 'Existing founding offers remain protected' },
       { icon: KeyRound, text: 'Optional OS-ID reservation and an early place in the onboarding waves' },
     ],
     cta: { label: 'Reserve my spot', href: '#waitlist-join' },
@@ -277,11 +277,11 @@ export const FAQS = [
   },
   {
     q: 'What do waitlist members and beta testers get?',
-    a: `Waitlist members get ${REFERRAL.friendGets} when paid plans start, plus referral rewards. Beta testers who register by 31 October get 1 year of Pro free and the Android beta first.`,
+    a: 'The beta is free. A 14-day Plus trial without a card is planned at paid launch.',
   },
   {
     q: 'How do referrals work?',
-    a: `You get a personal link. A friend who joins with it gets ${REFERRAL.friendGets}. You: ${REFERRAL.tiers.map((t) => `${t.friends} friend${t.friends === 1 ? '' : 's'}, ${t.reward.charAt(0).toLowerCase() + t.reward.slice(1)}`).join('; ')}. ${REFERRAL.rules}`,
+    a: 'We honour earlier referral rewards. New links are for sharing only.',
   },
   {
     q: 'What happens to my data if I stop paying?',
@@ -289,7 +289,7 @@ export const FAQS = [
   },
   {
     q: 'When does AIIMIN launch?',
-    a: 'The plan is November 2026. Beta tester registration closes on 31 October 2026.',
+    a: 'We send invitations in waves.',
   },
 ];
 

@@ -35,14 +35,14 @@ const Refunds = () => {
                     caption="AIIMIN plans and prices"
                     head={['Plan', 'Monthly', 'Yearly', 'Billing']}
                     rows={PLANS.map((p) => [
-                        p.name,
+                        p.preview ? p.name + ' (preview)' : p.name,
                         p.monthly === 0 ? 'Free' : `₹${p.monthly.toLocaleString('en-IN')} / month`,
                         p.yearly === 0 ? '—' : `₹${p.yearly.toLocaleString('en-IN')} / year`,
                         p.monthly === 0 ? '—' : 'Monthly or yearly',
                     ])}
                 />
                 <Para>
-                    Prices are in Indian Rupees and include GST. Features a plan lists as coming are not part of what you pay for until they ship. AIIMIN is a digital
+                    These are the prices for India, in Indian Rupees, including GST. Beta access is free. No payment is taken for preview plans. Local prices will be confirmed before each regional launch. Features a plan lists as coming are not part of what you pay for until they ship. AIIMIN is a digital
                     service delivered immediately on payment; there is nothing to ship.
                 </Para>
             </Section>
@@ -58,7 +58,7 @@ const Refunds = () => {
 
             <Section title="Renewal and cancellation">
                 <Para>
-                    Subscriptions renew automatically each month until you cancel. <strong>Cancel any time</strong> in
+                    A paid subscription renews monthly or annually as selected until cancelled. The optional 14-day Plus trial at launch needs no card and ends on Free. <strong>Cancel any time</strong> in
                     Account → Subscription (or, for purchases made through Google Play, in your Play subscriptions).
                     Cancellation stops the next charge; your plan stays active until the end of the period you already paid
                     for. Cancelling never deletes your data — features simply become read-only, and export stays available.
@@ -92,9 +92,7 @@ const Refunds = () => {
 
             <Section title="Price changes">
                 <Para>
-                    At least 30 days&apos; notice in-app and by email, effective from a future billing period. Founding
-                    rates are honoured as described at the time you subscribed, for as long as the subscription remains
-                    continuously active.
+                    At least 30 days&apos; notice in-app and by email, effective from a future billing period. Previously confirmed founding terms are protected. Newly confirmed founding offers save 30% once on the first annual purchase. Monthly plans and renewals use regular prices.
                 </Para>
             </Section>
 

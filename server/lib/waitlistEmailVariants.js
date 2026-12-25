@@ -1,6 +1,6 @@
 /**
  * AIIMIN waitlist confirmation email — light (c6) + dark (Route Y) via prefers-color-scheme.
- * Env: WAITLIST_MEMBER_OFFSET=122 · WAITLIST_DISPLAY_CAP=300 · RESEND_WAITLIST_TEMPLATE_ID
+ * Env: WAITLIST_MEMBER_OFFSET=122 · WAITLIST_DISPLAY_CAP=251 · RESEND_WAITLIST_TEMPLATE_ID
  */
 
 import { darkModeHeadBlock, LOGO_URL_LIGHT, LOGO_URL_DARK } from './waitlistEmailStyles.js';
@@ -47,7 +47,7 @@ const FONT_BODY = "'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif";
 const FONT_MONO = "'JetBrains Mono', 'Courier New', Courier, monospace";
 
 export const MEMBER_OFFSET = Number(process.env.WAITLIST_MEMBER_OFFSET || 122);
-export const DISPLAY_CAP = Number(process.env.WAITLIST_DISPLAY_CAP || 300);
+export const DISPLAY_CAP = Number(process.env.WAITLIST_DISPLAY_CAP || 251);
 
 export function toDisplayMemberNumber(actualPosition) {
   if (actualPosition == null || Number.isNaN(Number(actualPosition))) return null;
@@ -63,9 +63,7 @@ function normalizeCtx(v = {}) {
   const rawMember = v.member_number != null ? Number(v.member_number) : null;
   const displayNum = rawMember != null && !Number.isNaN(rawMember) ? rawMember : null;
   const cap = v.total_count != null ? Number(v.total_count) : DISPLAY_CAP;
-  const countLabel = displayNum
-    ? `Founding member #${displayNum} of ${cap}`
-    : 'Founding member';
+  const countLabel = 'On the waitlist';
 
   return { firstName, osId, referralCode, referralUrl, memberNumber: displayNum, totalCount: cap, countLabel };
 }
@@ -163,11 +161,11 @@ export function osIdBlock(osId) {
 
 function perksBlock() {
   return `<table role="presentation" class="wl-box" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px;border:1px solid ${BASE.border};border-radius:10px;overflow:hidden;">
-    <tr class="wl-box-lbl"><td style="padding:12px 20px;font-family:${FONT_MONO};font-size:10.5px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:${BASE.text3};background:${BASE.elevated};border-bottom:1px solid ${BASE.border};">What you locked in</td></tr>
+    <tr class="wl-box-lbl"><td style="padding:12px 20px;font-family:${FONT_MONO};font-size:10.5px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:${BASE.text3};background:${BASE.elevated};border-bottom:1px solid ${BASE.border};">Launch plans</td></tr>
     <tr class="wl-box-body"><td style="padding:16px 20px;font-family:${FONT_BODY};font-size:14px;line-height:1.9;color:${BASE.text2};">
-      <div><b class="wl-text-strong" style="color:${BASE.text1};font-weight:600;">Core tier</b> — complimentary at launch</div>
+      <div><b class="wl-text-strong" style="color:${BASE.text1};font-weight:600;">Free</b> — complimentary at launch</div>
       <div><b class="wl-text-strong" style="color:${BASE.text1};font-weight:600;">Life Score + XP</b> — your days start keeping score</div>
-      <div><b class="wl-text-strong" style="color:${BASE.text1};font-weight:600;">Founding Pro</b> — ₹49/mo locked (public pays ₹59)</div>
+      <div><b class="wl-text-strong" style="color:${BASE.text1};font-weight:600;">India Plus</b> — ₹79/month or ₹790/year</div>
     </td></tr>
   </table>`;
 }
@@ -181,9 +179,9 @@ function timelineBlock() {
     </td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 26px;">
     <tr><td class="wl-section-lbl" style="font-family:${FONT_MONO};font-size:10.5px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:${BASE.text3};padding-bottom:14px;">What happens next</td></tr>
-    ${step('01', 'You\'re in the first 300', 'Founding pricing and Core access — locked to this email.')}
-    ${step('02', '31 July', 'Tester keys go out. Activate before then for complimentary Elite, one year.')}
-    ${step('03', 'September', 'Launch. You hear from us before anyone on the public feed.')}
+    ${step('01', 'Waitlist registration', 'We verify founder eligibility separately.')}
+    ${step('02', 'Beta', 'Invites go out in batches.')}
+    ${step('03', 'Launch', 'Launch. You hear from us before anyone on the public feed.')}
   </table>`;
 }
 
@@ -192,7 +190,7 @@ export function referralBlock(referralUrl) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 0;">
     <tr><td><div class="wl-divider" style="height:1px;background:${BASE.border};margin:0 0 26px;"></div></td></tr>
     <tr><td class="wl-referral-title" style="font-family:${FONT_BODY};font-size:15px;font-weight:600;color:${BASE.text1};padding-bottom:8px;">Help shape what we build</td></tr>
-    <tr><td class="wl-referral-text wl-text" style="font-family:${FONT_BODY};font-size:13.5px;line-height:1.6;color:${BASE.text2};padding-bottom:14px;">Founding members can invite people who'll actually use a Personal OS — not to inflate a list, but to find the right co-builders.</td></tr>
+    <tr><td class="wl-referral-text wl-text" style="font-family:${FONT_BODY};font-size:13.5px;line-height:1.6;color:${BASE.text2};padding-bottom:14px;">Share the waitlist link with a friend.</td></tr>
     <tr><td><div class="wl-referral-link" style="font-family:${FONT_MONO};font-size:12.5px;color:${BASE.accent};border:1px solid ${BASE.border};background:${BASE.surface};padding:12px 16px;border-radius:8px;word-break:break-all;">${referralUrl}</div></td></tr>
   </table>`;
 }
@@ -211,7 +209,7 @@ function renderV8(ctx) {
       ? `#${memberNumber} — ${firstName}, it starts here`
       : `${firstName}, it starts here`,
     html: emailShell({
-      preheader: `You're in the first 300. Core free at launch · Life Score · founding Pro ₹49/mo.`,
+      preheader: `Free beta. Existing offers remain valid.`,
       title: 'It starts here.',
       bodyHtml: `
         ${heroBand({
@@ -229,7 +227,7 @@ function renderV8(ctx) {
         ${founderClosing()}`,
       ctaHref: referralUrl || BASE.siteUrl,
       ctaLabel: referralUrl ? 'Invite someone who gets it →' : 'Visit AIIMIN →',
-      footerNote: 'Got a tester invite? Register by <strong>31 July</strong> for complimentary Elite for one year.',
+      footerNote: 'Beta access is free. Earlier confirmed offers remain valid.',
     }),
     theme: 'c6+dark',
     themeName: 'Gradient Grove + Dark Route Y',

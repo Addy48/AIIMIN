@@ -1,3 +1,4 @@
+import { checkoutEnabled } from '../lib/launchPlans.js';
 /**
  * Billing + subscriptions (P11).
  */
@@ -18,6 +19,10 @@ import { pool } from '../lib/db.js';
 
 const app = new Hono();
 
+const requireCheckout = (c, next) => checkoutEnabled
+  ? next()
+  : c.json({ error: 'Purchases are closed during free beta.' }, 409);
+
 app.get('/plans', requireAuth, (c) => {
   return c.json({ plans: listPlans() });
 });
@@ -26,7 +31,7 @@ app.get('/status', requireAuth, async (c) => {
   const userId = c.get('userId');
   const tier = await getUserTier(userId);
   const profile = await getUserProfile(pool, userId);
-  const clickUpgrade = isClickUpgradeEnabled();
+  const clickUpgrade = checkoutEnabled && isClickUpgradeEnabled();
   return c.json({
     tier,
     prev_tier: profile?.prev_tier || 'explore',
@@ -38,7 +43,7 @@ app.get('/status', requireAuth, async (c) => {
   });
 });
 
-app.post('/select-tier', requireAuth, async (c) => {
+app.post('/select-tier', requireAuth, requireCheckout, async (c) => {
   try {
     if (!isClickUpgradeEnabled()) {
       return c.json({ error: 'Billing checkout required' }, 403);
@@ -61,7 +66,7 @@ app.post('/select-tier', requireAuth, async (c) => {
   }
 });
 
-app.post('/checkout', requireAuth, async (c) => {
+app.post('/checkout', requireAuth, requireCheckout, async (c) => {
   try {
     const userId = c.get('userId');
     const { tier = 'core', success_url, cancel_url } = await c.req.json();
@@ -128,7 +133,7 @@ app.post('/webhook', async (c) => {
 /**
  * Dev-only: simulate upgrade without Stripe.
  */
-app.post('/simulate-upgrade', requireAuth, async (c) => {
+app.post('/simulate-upgrade', requireAuth, requireCheckout, async (c) => {
   if (process.env.NODE_ENV === 'production' && !isClickUpgradeEnabled()) {
     return c.json({ error: 'Not available in production' }, 403);
   }

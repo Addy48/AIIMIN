@@ -6,8 +6,10 @@ import {
 } from '@phosphor-icons/react';
 import Shell, { Meta, Phone, raahi } from './Shell';
 import JoinForm from './JoinForm';
-import { PLANS, REFERRAL, FOUNDING, foundingPrice, inr, yearlySaving } from '../marketing/plans';
+import { PLANS, FOUNDING, firstYear, inr, yearlySaving } from '../marketing/plans';
 import { API_URL } from '../utils/api';
+
+const PAID = PLANS.filter(p => p.monthly > 0);
 
 // The opening-screen motif (PRD Part 26): one sun rises once behind the phone. Reduced motion: already risen.
 function useCount() {
@@ -73,12 +75,22 @@ const LINES = [
 ];
 
 const FAQ = [
-  ['What does it cost?', <p key="a">Plus is ₹49 a month, Pro ₹99 and Family ₹179, billed through Google Play, with about a quarter off when you pay yearly. The first {FOUNDING.seats} testers keep 50% off any of them for life. A Free plan covers the essentials for one person. Testers pay nothing during the beta and hear 14 days before paid plans begin.</p>],
-  ['Which phones does it work on?', <p key="a">AIIMIN works on Android phones running Android 8 or later. There is no iPhone app yet.</p>],
+  ['What is AIIMIN?', <p key="a">One app for your day, your money and your family's papers. Plan the day and keep a few small habits, see where your money went from your bank texts, and keep documents with their expiry dates. It lives on your Android phone, and the website is its bigger screen.</p>],
+  ['How do I get it?', <p key="a">Join the list with your email. Invites go out in small groups, and we email you an install link when yours is ready. Each friend who joins with your link moves you up the queue.</p>],
+  ['How do I install it?', <p key="a">When your invite is ready we email you a link. Open it on your phone, tap download, allow the install once, and you are in. The <Link to="/app">Android app page</Link> shows each step. Play Store comes later.</p>],
+  ['Which phones does it work on?', <p key="a">AIIMIN works on Android phones running Android 8 or later. There is no iPhone app yet. The website works in any modern browser.</p>],
+  ['Do I need an account?', <p key="a">Not to start. Everything you add is saved on the phone. You need an account only for things that go beyond one phone, like using the website.</p>],
   ['Does AIIMIN read my messages?', <><p key="a">Only if you say yes, and only texts from banks. OTPs, offers and personal chats are skipped. The text is read on your phone and is never sent anywhere.</p><p key="b">You can switch it off any time, and the rest of the app keeps working.</p></>],
   ['Is my data safe?', <p key="a">Your data stays on your phone. Sensitive documents are locked with a key only your phone holds. If you set up a backup, it is encrypted with your passphrase and saved to a folder you choose. <Link to="/privacy">Read the privacy policy</Link>.</p>],
-  ['Who is Raahi?', <p key="a">Raahi is the small traveller who keeps you company through the day, and the name on everything the app's AI writes. Raahi never guilts you, and you can switch Raahi off. <Link to="/brand">Meet Raahi</Link>.</p>],
-  ['How do I install it?', <p key="a">When your invite is ready we email you a link. Open it on your phone, tap download, allow the install once, and you are in. The <Link to="/app">Android app page</Link> shows each step. Play Store comes later.</p>],
+  ['Are there ads? Do you sell data?', <p key="a">No to both. There is no ad or tracking code in the app or on the website, and nothing about you is sold.</p>],
+  ['Does it work without internet?', <p key="a">Yes. You can add things, get reminders and open your papers in airplane mode. The internet is needed only for things you switch on, like sign-in and sync.</p>],
+  ['Who is Raahi?', <p key="a">Raahi is the small traveller who keeps you company through the day, and the name on everything the app's AI writes, so you always know what AI wrote. Raahi never guilts you, and you can switch Raahi off. <Link to="/brand">Meet Raahi</Link>.</p>],
+  ['How does Family work?', <p key="a">Family is in preview. We plan to support six independent accounts, including the owner. Plus lets one person organise six profiles without creating additional logins.</p>],
+  ['What does it cost?', <p key="a">Free has no time limit. India launch prices are {PAID.map(p => p.name + ' ' + inr(p.monthly)).join(', ')} a month. A year costs ten monthly payments. Pro and Family are previews. Beta access is free. We’ll give testers 14 days’ notice before paid plans begin. At launch, you can start a 14-day Plus trial without a card and return to Free automatically.</p>],
+  ['How do founding prices work?', <p key="a">The 251 places include existing founders. We honour previous offers and earned referral credits. A newly confirmed founder gets 30% off one first annual purchase. Monthly subscriptions and renewals use regular prices. Joining the waitlist does not guarantee a place.</p>],
+  ['What about other countries?', <p key="a">These launch prices are for India. Local offers will be shown as each region opens.</p>],
+  ['Can I cancel?', <p key="a">Any time, in Google Play. You keep the plan until the end of the period you paid for. If you stop paying, nothing is deleted: you move to Free, and anything above the Free limits stays readable and can be exported.</p>],
+  ['Do you offer refunds?', <p key="a">Yes. If you are unhappy within 7 days of your first payment on a plan, write to <a href="mailto:support@aiimin.in">support@aiimin.in</a>. Approved refunds reach you in 5 to 7 working days. <Link to="/refunds">Refund policy</Link>.</p>],
   ['Can I delete everything?', <p key="a">Yes, in one tap from Settings › Privacy. Uninstalling the app removes everything stored on your phone. <Link to="/data-deletion">How deletion works</Link>.</p>],
 ];
 
@@ -371,7 +383,7 @@ function WebCompanion() {
       <div className="s-wrap s-web">
         <div className="s-web__copy s-rv">
           <h2 id="web-h" className="s-h2">Your phone, with a bigger screen.</h2>
-          <p className="s-lede">AIIMIN lives on your phone. When you want room to think, open the same month at aiimin.in on your laptop.</p>
+          <p className="s-lede">AIIMIN lives on your phone. With the public launch, you can open the same month at aiimin.in on a laptop when you want room to think.</p>
           <ul className="s-web__list s-rv s-stagger">
             {WEB.map(([I, b, t]) => <li key={b}><I aria-hidden="true" /><div><b>{b}</b><span>{t}</span></div></li>)}
           </ul>
@@ -392,99 +404,71 @@ function WebCompanion() {
   );
 }
 
-const PAID = PLANS.filter((p) => p.monthly > 0);
-const FREE = PLANS.find((p) => p.monthly === 0);
-const BEST_FOR = {
-  plus: 'For one person who wants every month of their history and every ledger.',
-  pro: 'For people who want AIIMIN to explain their money and write their reviews.',
-  family: 'For the person who looks after everyone’s papers, money and plans.',
-};
-const MAX_SAVING = Math.max(...PAID.map(yearlySaving));
-
 function Plans() {
   const [yearly, setYearly] = useState(false);
   return (
     <section className="s-sec" id="plans" aria-labelledby="plans-h">
       <div className="s-wrap">
-        <div className="s-plans-head s-rv">
+        <div className="s-plans-head">
           <div>
-            <h2 id="plans-h" className="s-h2">Pay for what it does for you.</h2>
-            <p className="s-lede">Each plan lists only what works in the app today. Billing goes through Google Play, and nothing renews without telling you first.</p>
+            <h2 id="plans-h" className="s-h2">Start free. Upgrade when you need more.</h2>
+            <p className="s-lede">India launch prices · Beta access is free. At launch, try Plus for 14 days without a card. You’ll return to Free unless you subscribe.</p>
           </div>
           <div className="s-bill" role="group" aria-label="Billing period">
             <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
-            <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <small>save up to {MAX_SAVING}%</small></button>
+            <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>Yearly <small>2 months included</small></button>
           </div>
         </div>
-        <div className="s-plans s-rv s-stagger">
-          {PAID.map((p) => {
-            const price = yearly ? p.yearly : p.monthly;
-            return (
-              <article key={p.id} className="s-plan" data-rec={!!p.recommended}>
-                <header>
-                  <p className="s-plan__name">{p.name}{p.recommended && <small>Recommended</small>}</p>
-                  <p className="s-plan__promise">{p.promise}</p>
-                </header>
-                <p className="s-plan__price num">{inr(price)}<span>{yearly ? ' / year' : ' / month'}</span></p>
-                <p className="s-plan__year num">{yearly ? `${inr(Math.round(p.yearly / 12))} a month, ${yearlySaving(p)}% less than monthly` : `or ${inr(p.yearly)} a year`}</p>
-                <p className="s-plan__found num"><b>{inr(foundingPrice(price))}</b> for founding members</p>
-                <p className="s-plan__hero">{BEST_FOR[p.id]}</p>
-                <ul>{p.includes.map((i) => <li key={i}><Check weight="bold" aria-hidden="true" />{i}</li>)}</ul>
-                {p.coming?.length > 0 && <p className="s-plan__soon"><b>Coming next:</b> {p.coming.join(' · ')}</p>}
-              </article>
-            );
-          })}
-        </div>
-        <div className="s-plan-free s-rv">
-          <p><b>Starting out on your own?</b> The {FREE.name} plan covers the essentials for one person: Today, Money from your bank texts, and papers for you and 2 family profiles.</p>
+        <table className="s-price-summary num">
+          <caption>India · Founding rates apply to one first annual purchase per newly confirmed member. Renewals use the yearly price.</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col">Monthly</th><th scope="col">Yearly</th><th scope="col">Founder<br />year 1</th></tr></thead>
+          <tbody>{PLANS.map(p => (
+            <tr key={p.id}>
+              <th scope="row">{p.name}</th>
+              <td>{inr(p.monthly)}</td><td>{inr(p.yearly)}</td><td>{p.monthly ? inr(firstYear(p)) : '—'}</td>
+            </tr>
+          ))}</tbody>
+        </table>
+        <div className="s-plan-free">
+          <p><b>Free · ₹0</b> Plan your day, track expenses, keep notes and organise papers for yourself and two family profiles. Export your records anytime.</p>
           <a className="s-link" href="#join">Get early access <ArrowRight weight="bold" aria-hidden="true" /></a>
+        </div>
+        <div className="s-plans">
+          {PAID.map(p => (
+            <article key={p.id} className="s-plan" data-rec={!!p.recommended}>
+              <header>
+                <p className="s-plan__name">{p.name}<small>{p.preview ? 'Preview' : 'Recommended'}</small></p>
+                <p className="s-plan__promise">{p.promise}</p>
+              </header>
+              <p className="s-plan__price num">{inr(yearly ? p.yearly : p.monthly)}<span>{yearly ? ' / year' : ' / month'}</span></p>
+              <p className="s-plan__year num">{yearly ? 'Save ' + inr(yearlySaving(p)) + ' vs 12 × ' + inr(p.monthly) : 'or ' + inr(p.yearly) + ' a year'}</p>
+              <p className="s-plan__found num">New confirmed founders · Annual only · <b>{inr(firstYear(p))}</b> year one, then {inr(p.yearly)}/year</p>
+              <p className="s-plan__hero">{p.hero}</p>
+              <ul>{p.includes.map(i => <li key={i}><Check weight="bold" aria-hidden="true" />{i}</li>)}</ul>
+              {p.coming.length > 0 && <p className="s-plan__soon"><b>Planned:</b> {p.coming.join(' · ')}</p>}
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function Founding({ count }) {
-  const left = count != null ? Math.max(FOUNDING.seats - count, 0) : null;
-  const full = left === 0;
-  const pro = PLANS.find((p) => p.id === 'pro');
-  const fam = PLANS.find((p) => p.id === 'family');
+function Founding() {
   return (
     <section className="s-sec--tight" aria-labelledby="found-h">
       <div className="s-wrap">
-        <div className="s-offer s-rv">
+        <div className="s-offer">
           <div className="s-offer__main">
-            <h2 id="found-h" className="s-h2">{full ? `All ${FOUNDING.seats} founding spots are taken.` : 'Founding members pay half. For life.'}</h2>
-            <p className="s-lede">{full
-              ? 'Join the list to get the beta as soon as there is room.'
-              : `The first ${FOUNDING.seats} testers keep 50% off any paid plan for as long as they stay on it. You test AIIMIN before anyone else and tell us what to fix.`}</p>
-            {!full && (
-              <dl className="s-offer__prices">
-                {[pro, fam].map((p) => (
-                  <div key={p.id}>
-                    <dt>{p.name}</dt>
-                    <dd className="num"><s>{inr(p.monthly)}</s> <b>{inr(foundingPrice(p.monthly))}</b><span> / month</span></dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-            {left != null && !full && (
-              <div className="s-offer__meter">
-                <span className="num"><b>{count.toLocaleString('en-IN')}</b> of {FOUNDING.seats} founding spots claimed</span>
-                <i style={{ '--fill': `${Math.min(count / FOUNDING.seats, 1) * 100}%` }} aria-hidden="true" />
-              </div>
-            )}
-            <div className="s-offer__form"><JoinForm button={full ? 'Get early access' : 'Claim my founding spot'} compact /></div>
+            <h2 id="found-h" className="s-h2">Founding {FOUNDING.seats}</h2>
+            <p className="s-lede">Newly confirmed founders save 30% on their first annual purchase, once across all plans. Pay the regular price at renewal. Monthly prices stay the same.</p>
+            <p>Already a founder? Your original offer stays with you. The 251 places include existing members. Joining the waitlist doesn’t guarantee a spot.</p>
+            <div className="s-offer__form"><JoinForm compact /></div>
           </div>
           <div className="s-offer__ref">
-            <h3 className="s-found__h3">Invite friends. Earn Plus and Pro.</h3>
-            <p>Each friend who joins with your link gets {REFERRAL.friendGets}, and you move up the queue.</p>
-            <ol className="s-ladder s-rv s-stagger">
-              {REFERRAL.tiers.map((t) => (
-                <li key={t.friends}><span className="s-ladder__n num">{t.friends}</span><div><b>{t.friends === 1 ? '1 friend' : `${t.friends} friends`}</b><span>{t.reward}</span></div></li>
-              ))}
-            </ol>
-            <p className="s-small">{REFERRAL.rules} We show you how many friends joined, never who.</p>
+            <h3 className="s-found__h3">Help shape AIIMIN</h3>
+            <p>Founders can choose a numbered badge, try early builds, share feedback directly and vote on upcoming features each quarter.</p>
+            <p className="s-small">You can stay on Free and save your annual offer for later. Previously promised referral rewards remain valid.</p>
           </div>
         </div>
       </div>
@@ -494,6 +478,7 @@ function Founding({ count }) {
 
 export default function WaitlistPage() {
   const count = useCount();
+
   const [line, setLine] = useState(0);
   const [out, setOut] = useState(false);
   useEffect(() => {
@@ -509,7 +494,7 @@ export default function WaitlistPage() {
     <Shell>
       <Meta
         title="AIIMIN · Know what's next"
-        description="One calm Android app for your day, your spending and your family's papers. Bank texts help fill in expenses; your documents stay on your phone. Founding members pay half, for life."
+        description="One calm Android app for your day, your spending and your family's papers. Bank texts help fill in expenses; your documents stay on your phone. Start free. See India launch prices."
         path="/waitlist"
       />
 
@@ -522,7 +507,7 @@ export default function WaitlistPage() {
           <div className="s-hero__actions">
             <JoinForm id="join" button="Get early access" />
             <div className="s-hero__beta">
-              <span><Check weight="bold" /> First {FOUNDING.seats} members pay half, for life</span>
+              <span><Check weight="bold" /> Free during beta</span>
               <span><Check weight="bold" /> Android 8 and up</span>
               {count && <span className="num"><Check weight="bold" /> {count.toLocaleString('en-IN')} people waiting</span>}
             </div>
@@ -578,7 +563,7 @@ export default function WaitlistPage() {
           </div>
           <div className="s-rv">
             <h2 id="raahi-h" className="s-h2">Meet Raahi.</h2>
-            <p className="s-lede">Raahi means traveller. It walks your day beside the clock, says one short line when you open the app, and rests when you do. No sad faces, no guilt, no streaks to lose.</p>
+            <p className="s-lede">Raahi means traveller. It walks through your day with you, says one short line when you open the app, and rests when you do. No sad faces, no guilt, no streaks to lose.</p>
             <ul className="s-lines s-rv s-stagger">
               {LINES.map(([w, l]) => <li key={w}><em>{w}</em><b>"{l}"</b></li>)}
             </ul>
@@ -590,7 +575,7 @@ export default function WaitlistPage() {
 
       <Plans />
 
-      <Founding count={count} />
+      <Founding />
 
       <section className="s-sec--tight" aria-labelledby="faq-h">
         <div className="s-wrap s-faq-wrap">
@@ -611,7 +596,7 @@ export default function WaitlistPage() {
           <div className="s-cta s-rv">
             <div>
               <h2 className="s-h2">Start small. Keep going.</h2>
-              <p>Join with just your email. The first {FOUNDING.seats} keep half price for life.</p>
+              <p>Join with just your email. No payment required.</p>
             </div>
             <JoinForm button="Get early access" compact />
           </div>

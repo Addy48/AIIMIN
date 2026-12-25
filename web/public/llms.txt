@@ -17,10 +17,11 @@
 - The Lab (Behavioral Intelligence): Cross-domain correlation engine discovering patterns between sleep, focus, habits, and mood.
 - Native Android Companion: Lightweight Kotlin Compose app for instantaneous on-device data capture, biometric unlock, and offline-first outbox sync.
 
-## Access Tiers & Pricing
-- Core: Free forever (₹0) — 3 daily logs, essential habits, manual finance entries, standard Life Score.
-- Pro: Founding ₹49/month — Unlimited habits & logs, full financial telemetry, deep focus analytics, CSV export.
-- Elite: Founding ₹79/month (Standard ₹149/month) — Advanced behavioral intelligence, cross-domain correlation graphs, family vault, priority sync.
+## India launch pricing
+- Free ₹0. Plus ₹79/month or ₹790/year, with a 14-day card-free trial at launch.
+- Preview only — Pro ₹149/month or ₹1,490/year. Family ₹249/month or ₹2,490/year.
+- Founding 251 includes existing members. New confirmed offers apply once to the first annual purchase, at 30% off. Standard renewals. Prior offers protected.
+- No payment during beta.
 
 ## Key URLs
 - Home & Waitlist: https://aiimin.in/

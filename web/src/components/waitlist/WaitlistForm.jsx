@@ -34,7 +34,7 @@ function buildReferralUrl(code) {
 
 function buildWhatsAppShare(code) {
   const url = buildReferralUrl(code);
-  const text = `I just joined the AIIMIN beta waitlist: your day, your money and your family's papers in one calm place. It reads bank SMS on the phone and never uploads them. Join with my link and get 1 month of Plus free: ${url}`;
+  const text = `I just joined the AIIMIN beta waitlist: your day, your money and your family's papers in one calm place. It reads bank SMS on the phone and never uploads them. Join the waitlist: ${url}`;
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
@@ -73,14 +73,14 @@ function ConfirmationPanel({
       <div className="confirmation-icon-wrap">
         <CheckCircle size={40} weight="fill" color="#22c55e" className="confirmation-check" />
       </div>
-      <span className="confirmation-founder-pill">Founding member · perks locked</span>
+      <span className="confirmation-founder-pill">Waitlist registration received</span>
       <h3>
         You&apos;re in, <span className="user-name">{firstName || 'friend'}</span>.
       </h3>
       <p className="next-step">
         {confirmationEmailSent === false
           ? 'You\'re on the list — save your referral link below. (Confirmation email could not be sent — check spam or try again in a few minutes.)'
-          : 'Check your inbox — we sent your founding perks and referral link.'}
+          : 'Check your inbox — we sent your confirmation.'}
       </p>
 
       {reservedId ? (
@@ -96,16 +96,16 @@ function ConfirmationPanel({
       <div className="confirmation-perks">
         <p className="confirmation-perks-title">Locked in at launch</p>
         <ul className="confirmation-perks-list">
-          <li><SealCheck size={14} weight="duotone" /> 1 month of Plus free when paid plans start</li>
-          <li><SealCheck size={14} weight="duotone" /> Invite 3 friends: 3 months of Plus free</li>
-          <li><SealCheck size={14} weight="duotone" /> Invite 10 friends: 1 year of Pro free</li>
+          <li><SealCheck size={14} weight="duotone" /> A 14-day Plus trial at paid launch</li>
+          <li><SealCheck size={14} weight="duotone" /> Opt-in previews for founders</li>
+          <li><SealCheck size={14} weight="duotone" /> Founder feedback and quarterly voting</li>
         </ul>
       </div>
 
       <hr className="confirmation-divider" />
 
-      <p className="share-prompt">Share AIIMIN — unlock founding bonuses</p>
-      <p className="share-sub">Every friend who joins through your link strengthens your founding package.</p>
+      <p className="share-prompt">Share AIIMIN</p>
+      <p className="share-sub">Existing referral rewards remain valid.</p>
       <div className="share-buttons">
         <a
           href={referralCode ? buildWhatsAppShare(referralCode) : 'https://wa.me/?text=https%3A%2F%2Faiimin.in'}
@@ -355,7 +355,7 @@ export default function WaitlistForm({
           <span className="waitlist-form-badge">Targeting Nov 2026</span>
           <h2 className="waitlist-form-heading">Join the waitlist</h2>
           <p className="waitlist-form-lead">
-            Free for one person. Waitlist members get 1 month of Plus free when paid plans start.
+            Free for one person. Try a 14-day Plus trial at paid launch.
           </p>
         </div>
       )}
@@ -432,7 +432,7 @@ export default function WaitlistForm({
 
       {showUrgency && (
         <p className="urgency-chip" role="status">
-          Tester registration closes <strong>31 October</strong>
+          Beta access is <strong>free</strong>
         </p>
       )}
 
