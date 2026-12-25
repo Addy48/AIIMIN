@@ -3,10 +3,10 @@ import { Sparkle, ShieldCheck, Rocket, Tag } from '@phosphor-icons/react';
 
 const ANNOUNCEMENTS = [
   { badge: 'LAUNCH', text: 'Targeting November 2026', icon: Rocket, accent: '#ff6b35' },
-  { badge: 'WAITLIST', text: '1 month of Plus free when paid plans start', icon: Tag, accent: '#749dc4' },
-  { badge: 'TESTERS', text: '1 year of Pro free for beta testers', icon: Sparkle, accent: '#10b981' },
+  { badge: 'WAITLIST', text: 'A 14-day Plus trial at paid launch', icon: Tag, accent: '#749dc4' },
+  { badge: 'TESTERS', text: 'Beta access is free', icon: Sparkle, accent: '#10b981' },
   { badge: 'PRIVATE', text: 'Bank SMS read on your phone, never uploaded', icon: ShieldCheck, accent: '#749dc4' },
-  { badge: 'CUTOFF', text: 'Tester registration closes 31 October 2026', icon: Rocket, accent: '#ff6b35' },
+  { badge: 'BETA', text: 'Free during beta', icon: Rocket, accent: '#ff6b35' },
 ];
 
 export default function WaitlistAnnouncementBar() {

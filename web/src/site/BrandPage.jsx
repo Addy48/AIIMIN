@@ -162,9 +162,9 @@ export default function BrandPage() {
             <div className="s-cta s-rv">
               <div>
                 <h2 id="brand-close-title" className="s-h2">Start small. Keep going.</h2>
-                <p>The first {FOUNDING.seats} testers keep 50% off any paid plan, for life.</p>
+                <p>Founding {FOUNDING.seats} · New confirmed offers save 30% on the first annual purchase. Existing terms stay protected.</p>
               </div>
-              <JoinForm button="Claim my founding spot" compact />
+              <JoinForm button="Get early access" compact />
             </div>
           </div>
         </section>

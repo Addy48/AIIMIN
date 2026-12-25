@@ -7,7 +7,7 @@ export default function WaitlistSecondaryCta({ onSignupSuccess }) {
     <section className="waitlist-section waitlist-secondary-cta">
       <h2>Join the waitlist</h2>
       <p className="waitlist-section-copy">
-        Free for one person. Waitlist members get 1 month of Plus free when paid plans start, and more for every friend who joins. Invited beta testers: sign in instead.
+        Free for one person. Try a 14-day Plus trial at paid launch, and more for every friend who joins. Invited beta testers: sign in instead.
       </p>
       <div className="waitlist-secondary-cta-form">
         <WaitlistForm compact onSuccess={onSignupSuccess} showFeatureVote={false} />

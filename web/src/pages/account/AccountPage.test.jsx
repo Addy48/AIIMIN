@@ -129,7 +129,7 @@ describe('AccountPage and Sub-sections', () => {
   test('renders SubscriptionSection without crash', async () => {
     renderWithProviders(<AccountPage />, '/account?section=subscription');
     await waitFor(() => {
-      expect(screen.getByText(/Upgrade or switch any time/i)).toBeInTheDocument();
+      expect(screen.getByText(/Beta access is free/i)).toBeInTheDocument();
     });
   });
 

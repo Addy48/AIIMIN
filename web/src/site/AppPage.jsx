@@ -59,7 +59,7 @@ export default function AppPage() {
 
         <div className="s-dl__card">
           <ul className="s-dl__meta">
-            <li><Check weight="bold" aria-hidden="true" /> First {FOUNDING.seats} testers keep 50% off, for life</li>
+            <li><Check weight="bold" aria-hidden="true" /> Founding {FOUNDING.seats} · Existing offers protected</li>
             <li><Check weight="bold" aria-hidden="true" /> Any phone on {RELEASE.minAndroid} or newer</li>
           </ul>
           {dl ? (
@@ -128,7 +128,7 @@ export default function AppPage() {
           <div className="s-cta s-rv">
             <div>
               <h2 className="s-h2">Ready when you are.</h2>
-              <p>Claim a founding spot. We’ll email your download link when it’s your turn. <Link to="/privacy">Read the privacy policy</Link></p>
+              <p>Join the waitlist. We’ll email your download link when it’s your turn. <Link to="/privacy">Read the privacy policy</Link></p>
             </div>
             <JoinForm button="Get early access" compact />
           </div>

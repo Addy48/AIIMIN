@@ -227,7 +227,7 @@ export function WaitlistPendingScreen() {
         We're letting in testers in small waves before end-of-November launch.
       </p>
       <p className="waitlist-pending-note">
-        Got an invite? Register by 31 October as a beta tester: 1 year of Pro free and the Android beta first. Waitlist members get 1 month of Plus free when paid plans start.
+        Join the waitlist for free beta access.
       </p>
       <div className="waitlist-pending-feedback">
         <WaitlistQuickFeedback compact />

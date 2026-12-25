@@ -311,9 +311,10 @@
 .s-plan li svg { width: 16px; height: 16px; margin-top: 3px; color: var(--done); }
 .s-plan__soon { margin-top: auto; padding-top: 22px; font-size: 13px; color: var(--faint); }
 .s-plan__soon b { font-weight: 600; color: var(--muted); }
-/* The plan row arrives as one quiet, sequential reveal after the earlier page sections. */
-.s-io .s-plans.s-stagger[data-in='true'] > .s-plan { opacity: 1; animation: s-plan-rise .72s var(--ease-out) backwards; animation-delay: calc(var(--k, 0) * 110ms); }
-@keyframes s-plan-rise { from { opacity: 0; transform: translate3d(0, 24px, 0) scale(.985); } }
+/* Always render commercial terms, even when the scroll observer never fires. */
+.s-price-summary { display: none; }
+.s-plan__name { flex-wrap: wrap; }
+.s-plan[data-rec='false'] .s-plan__name small { background: var(--base); color: var(--muted); }
 /* The recommended plan carries the page's one ink card in this section. */
 .s-plan[data-rec='true'] { background: var(--ink); border-color: var(--ink); color: #F5F3EE; box-shadow: 0 30px 60px -36px rgba(26,25,22,.6); }
 .s-plan[data-rec='true'] .s-plan__promise, .s-plan[data-rec='true'] .s-plan__price span, .s-plan[data-rec='true'] .s-plan__year, .s-plan[data-rec='true'] ul { color: #BDB6AA; }
@@ -323,16 +324,19 @@
 .s-plan[data-rec='true'] li svg { color: var(--accent); }
 .s-plan[data-rec='true'] .s-plan__soon { color: #8F887C; }
 .s-plan[data-rec='true'] .s-plan__soon b { color: #BDB6AA; }
-.s-plan-free { margin-top: 16px; padding: 20px clamp(20px, 2.4vw, 34px); border: 1px dashed var(--border-strong); border-radius: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
+.s-plan-free { margin: 16px 0; padding: 20px clamp(20px, 2.4vw, 34px); border: 1px dashed var(--border-strong); border-radius: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; flex-wrap: wrap; font-size: 15px; color: var(--muted); }
 .s-plan-free p { max-width: 80ch; }
 .s-plan-free b { color: var(--ink); font-weight: 600; }
 .s-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--border-strong); text-underline-offset: .25em; transition: text-decoration-color .18s ease; }
 .s-link svg { transition: transform .2s var(--press); }
 @media (hover: hover) and (pointer: fine) { .s-link:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; } .s-link:hover svg { transform: translateX(3px); } }
 @media (max-width: 1000px) {
-  .s-plans { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--gutter) * -1); padding: 4px var(--gutter) 16px; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
-  .s-plans::-webkit-scrollbar { display: none; }
-  .s-plan { flex: 0 0 min(84%, 380px); scroll-snap-align: start; }
+  .s-plans { grid-template-columns: minmax(0, 1fr); }
+  .s-price-summary { display: table; border-collapse: collapse; width: 100%; font-size: clamp(12px, 3.6vw, 16px); }
+  .s-price-summary th, .s-price-summary td { text-align: right; padding: 10px 2px; border-bottom: 1px solid var(--border); }
+  .s-price-summary th:first-child { text-align: left; }
+  .s-price-summary caption { caption-side: bottom; text-align: left; padding: 12px 0; font-size: 13px; color: var(--muted); }
+  .s-price-summary td:last-child { color: var(--accent-text); font-weight: 600; }
 }
 
 /* Founding offer: the one place the page asks hard. Orange-tinted, with the real seat count when the API answers. */
@@ -722,7 +726,6 @@ html.site-doc, html.site-doc body { height: auto !important; min-height: 100%; o
 @media (prefers-reduced-motion: reduce) {
   html.site-doc { scroll-behavior: auto; }
   .s-io .s-stagger > *, .s-io .s-stagger[data-in='true'] > * { opacity: 1; animation: none; }
-  .s-io .s-plans.s-stagger[data-in='true'] > .s-plan { opacity: 1; transform: none; animation: none; }
   .s-io .s-offer .s-offer__meter i::after { transform: none; transition: none; }
   .s-io .s-bg-day .s-bg-day__path, .s-io .s-bg-day .s-bg-day__dot { opacity: 1; transform: none; transition: none; }
 }

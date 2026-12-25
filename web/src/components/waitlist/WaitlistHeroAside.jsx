@@ -14,7 +14,7 @@ export default function WaitlistHeroAside({ count }) {
           Go-live target · Nov 2026
         </span>
         <span className="hero-form-timeline-item hero-form-timeline-item--accent">
-          Tester invites close · 31 October
+          Invites arrive in batches
         </span>
       </div>
     </div>

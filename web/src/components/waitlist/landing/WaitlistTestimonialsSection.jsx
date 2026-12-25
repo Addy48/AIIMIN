@@ -21,7 +21,7 @@ export default function WaitlistTestimonialsSection() {
         <p className="waitlist-section-label">Beta</p>
         <h2>Be one of the first testers</h2>
         <p className="waitlist-section-copy">
-          AIIMIN is in closed beta. Testers get the Android app first, 1 year of Pro free when paid plans start, and a
+          AIIMIN is in closed beta. Testers get the Android app first, Free access during beta, and a
           direct line to the founder. What testers say will appear here, with their permission.
         </p>
         <a href="#waitlist-join" className="waitlist-btn waitlist-btn-primary">Join the waitlist</a>

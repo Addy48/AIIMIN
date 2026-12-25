@@ -35,7 +35,7 @@ export default function WaitlistSocialProof({ count }) {
       </div>
       <p className="waitlist-social-proof-text">
         {showLargeCount ? (
-          <>Join <strong>{count.toLocaleString('en-IN')}+</strong> founding members on the waitlist</>
+          <>Join <strong>{count.toLocaleString('en-IN')}+</strong> people on the waitlist</>
         ) : hasCount ? (
           <>Join <strong>{count.toLocaleString('en-IN')}</strong> early members — go-live target Nov 2026</>
         ) : (
